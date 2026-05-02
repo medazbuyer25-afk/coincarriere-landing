@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoinCarriere — Recrutez en 48h. Trouvez votre prochain talent.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-main: #0094d9;
+    --blue-deep: #16498c;
+    --blue-sec: #1875bb;
+    --blue-dark: #0b3f59;
+    --green-1: #dcfe11;
+    --green-2: #ccfa04;
+    --green-3: #b4dc02;
+    --white: #ffffff;
+    --gray-50: #f7f9fc;
+    --gray-100: #eef2f7;
+    --gray-400: #94a3b8;
+    --gray-600: #64748b;
+    --gray-800: #1e293b;
+    --font-display: 'Montserrat', sans-serif;
+    --font-body: 'Montserrat', sans-serif;
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-body);
+    font-weight: 700;
+    color: var(--gray-800);
+    background: var(--white);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(0,148,217,0.1);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.35rem; font-weight: 800;
+    color: var(--blue-dark); letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--blue-main); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: .9rem; font-weight: 500;
+    color: var(--gray-600); text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--blue-main); }
+  .nav-cta {
+    background: var(--green-1);
+    color: var(--blue-dark); font-family: var(--font-display);
+    font-weight: 700; font-size: .88rem;
+    padding: 10px 22px; border-radius: 8px;
+    border: none; cursor: pointer; text-decoration: none;
+    transition: background .2s, transform .15s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--green-2); transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  /* CHANGED: min-height reduced from 88vh to 80vh for scroll hint */
+  .hero {
+    min-height: 80vh;
+    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-deep) 40%, var(--blue-sec) 75%, #0ab4f0 100%);
+    display: flex; align-items: center;
+    padding: 140px 60px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 700px 500px at 80% 50%, rgba(0,148,217,0.35) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  /* ADDED: bottom fade scroll hint */
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: linear-gradient(to bottom, transparent 0%, rgba(11,63,89,0.45) 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .hero-grid-overlay {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr; gap: 80px; align-items: center;
+    position: relative; z-index: 1;
+  }
+
+  /* CHANGED: badge moved higher with less margin-top */
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 14px; border-radius: 100px;
+    font-size: .8rem; color: rgba(255,255,255,0.85);
+    margin-bottom: 28px;
+    margin-top: -28px;
+    backdrop-filter: blur(8px);
+    width: fit-content;
+  }
+  .hero-badge::before {
+    content: ''; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--green-1);
+    box-shadow: 0 0 8px var(--green-1);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+  /* CHANGED: h1 margin-bottom increased for spacing */
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 4.5vw, 4rem);
+    font-weight: 800; line-height: 1.1;
+    color: #fff; letter-spacing: -1.5px;
+    margin-bottom: 40px;
+  }
+  .hero h1 .highlight-green { font-style: normal; color: var(--green-1); }
+
+  /* CHANGED: highlight-underline now on its own line visually via block display */
+  .hero h1 .highlight-underline {
+    font-style: normal;
+    color: #fff;
+    position: relative;
+    display: inline-block;
+  }
+  /* CHANGED: animated gradient underline */
+  .hero h1 .highlight-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--green-1), var(--green-3), var(--green-1));
+    background-size: 200% 100%;
+    opacity: 0.85;
+    animation: underlineShimmer 2.5s ease-in-out infinite;
+  }
+  @keyframes underlineShimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* CHANGED: hero-sub margin-bottom increased for more spacing before CTA */
+  .hero-sub {
+    font-size: 1.1rem; line-height: 1.7;
+    color: rgba(255,255,255,0.75);
+    max-width: 480px; margin-bottom: 56px;
+    font-weight: 500;
+  }
+  .hero-btns { display: flex; gap: 20px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green-1);
+    color: var(--blue-dark); font-family: var(--font-display);
+    font-weight: 700; font-size: 1rem;
+    padding: 15px 32px; border-radius: var(--radius-sm);
+    border: none; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    box-shadow: 0 20px 40px rgba(220,254,17,0.4);
+    transition: all 0.25s ease;
+  }
+  .btn-primary:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(220,254,17,0.6); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.12);
+    color: #fff; font-family: var(--font-display);
+    font-weight: 700; font-size: 1rem;
+    padding: 15px 32px; border-radius: var(--radius-sm);
+    border: 1px solid rgba(255,255,255,0.25);
+    cursor: pointer; text-decoration: none;
+    backdrop-filter: blur(8px);
+    transition: background .2s, transform .15s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+
+  /* ─── TRUST + TESTIMONIALS ─── */
+  /* CHANGED: reduced top padding to close gap after hero */
+  .social-proof { background: var(--white); padding: 48px 60px 100px; }
+  .trust { background: transparent; padding: 0; text-align: center; }
+
+  /* CHANGED: trust-label more visible — higher contrast */
+  .trust-label {
+    font-size: .88rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gray-600); /* was gray-400, now more visible */
+    font-weight: 700; /* was 500 */
+    margin-bottom: 32px;
+  }
+
+  .logo-marquee { overflow: hidden; width: 100%; margin-top: 32px; }
+  .logo-track {
+    display: flex; gap: 56px; width: max-content; align-items: center;
+    animation: scrollLogos 25s linear infinite;
+  }
+  /* CHANGED: logos are now text-based SVGs with better styling — img would need real files */
+  .logo-track .logo-item {
+    height: 32px;
+    opacity: 0.45;
+    transition: all .3s ease;
+    display: flex; align-items: center;
+    filter: grayscale(1);
+  }
+  .logo-track .logo-item:hover { opacity: 0.9; filter: grayscale(0); }
+  .logo-track svg { height: 28px; opacity: 1; transition: all .3s ease; color: #64748b; }
+  @keyframes scrollLogos { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* ── Testimonials ── */
+  .social-proof .testimonials-inner { margin-top: 80px; }
+  .testi-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+    max-width: 1100px; margin: 0 auto;
+  }
+
+  /* CHANGED: cards more premium — stronger shadow, more padding, better contrast */
+  .testi-card {
+    background: #fff;
+    border: 1px solid #e2eaf3;
+    border-radius: 24px;
+    padding: 40px 36px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.07), 0 2px 8px rgba(0,0,0,0.04);
+    transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+  }
+  /* CHANGED: bigger, more visible quote mark */
+  .testi-card::before {
+    content: '"';
+    position: absolute;
+    top: 20px; right: 28px;
+    font-size: 5.5rem;
+    line-height: 1;
+    font-family: Georgia, serif;
+    color: var(--blue-main);
+    opacity: .1;
+    pointer-events: none;
+  }
+  /* CHANGED: stronger hover — lift + stronger shadow + slight scale */
+  .testi-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 28px 64px rgba(0,148,217,0.14), 0 4px 16px rgba(0,0,0,0.06);
+  }
+  .testi-stars { color: #f59e0b; font-size: .95rem; letter-spacing: 3px; }
+
+  /* CHANGED: testi-text improved contrast + slightly bigger */
+  .testi-text {
+    font-size: 1rem; color: #3d4f63; line-height: 1.75;
+    font-weight: 500; font-style: italic;
+    flex: 1;
+  }
+
+  /* CHANGED: highlighted key phrases inside testimonials */
+  .testi-text .key-phrase {
+    font-style: normal;
+    font-weight: 700;
+    color: var(--blue-main);
+  }
+
+  .testi-author { display: flex; align-items: center; gap: 14px; margin-top: auto; }
+  .testi-avatar {
+    width: 50px; height: 50px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-weight: 800; color: #fff; font-size: .9rem;
+    flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  }
+  .av-1 { background: linear-gradient(135deg, #0094d9, #16498c); }
+  .av-2 { background: linear-gradient(135deg, #7c3aed, #4f46e5); }
+  .av-3 { background: linear-gradient(135deg, #059669, #0d9488); }
+  .testi-name { font-family: var(--font-display); font-weight: 700; font-size: .97rem; color: var(--gray-800); }
+  .testi-role { font-size: .8rem; color: var(--gray-400); margin-top: 2px; font-weight: 500; }
+  .testi-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(0,148,217,0.08); color: var(--blue-main);
+    font-size: .74rem; font-weight: 700; letter-spacing: .5px;
+    padding: 5px 12px; border-radius: 100px;
+    border: 1px solid rgba(0,148,217,0.15);
+    margin-bottom: 4px;
+    width: fit-content;
+  }
+
+  /* ─── UNIFIED BADGE / EYEBROW STYLE ─── */
+  /* A single reusable class for all section labels */
+  .badge-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: .72rem; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--blue-main);
+    background: rgba(0,148,217,0.07);
+    border: 1px solid rgba(0,148,217,0.15);
+    padding: 5px 14px; border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .badge-pill::before {
+    content: '';
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--blue-main);
+    opacity: .75;
+    flex-shrink: 0;
+  }
+
+  /* ─── SHARED SECTION STYLES ─── */
+  .section-header { text-align: center; max-width: 620px; margin: 0 auto 72px; }
+  .section-title { font-family: var(--font-display); font-size: clamp(1.9rem, 3vw, 2.8rem); font-weight: 800; line-height: 1.1; letter-spacing: -1px; color: var(--gray-800); }
+  .section-sub { margin-top: 16px; font-size: 1.05rem; color: var(--gray-600); line-height: 1.6; font-weight: 500; }
+
+  /* ─── HOW IT WORKS ─── */
+  .how { background: var(--gray-50); padding: 100px 60px; }
+  .steps {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    max-width: 1100px; margin: 0 auto; position: relative;
+  }
+  .steps::before {
+    content: '';
+    position: absolute; top: 40px; left: calc(16.7% + 30px); right: calc(16.7% + 30px);
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue-main), var(--blue-sec));
+    opacity: .3;
+  }
+
+  /* CHANGED: step-card with richer hover */
+  .step-card {
+    background: var(--white); border: 1px solid var(--gray-100);
+    border-radius: 20px; padding: 36px 30px; text-align: center;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+    transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s ease, border-color .3s ease;
+    cursor: default;
+  }
+  .step-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 52px rgba(0,148,217,0.12);
+    border-color: rgba(0,148,217,0.2);
+  }
+
+  /* CHANGED: step-num with glow effect */
+  .step-num {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-main), var(--blue-sec));
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; color: #fff;
+    box-shadow: 0 8px 24px rgba(0,148,217,0.4), 0 0 0 6px rgba(0,148,217,0.08);
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .step-card:hover .step-num {
+    transform: scale(1.08) rotate(-4deg);
+    box-shadow: 0 12px 32px rgba(0,148,217,0.5), 0 0 0 8px rgba(0,148,217,0.1);
+  }
+
+  .step-title { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--gray-800); margin-bottom: 10px; }
+
+  /* CHANGED: highlight action verbs in step titles */
+  .step-title .action-word {
+    color: var(--blue-main);
+  }
+
+  .step-desc { font-size: .92rem; color: var(--gray-600); line-height: 1.55; font-weight: 500; }
+
+  /* ── FONCTIONNALITÉS ── */
+  #fonctionnalites {
+    padding: 112px 60px 120px;
+    background: linear-gradient(to bottom, #ffffff 0%, #f7f9fc 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  #fonctionnalites::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,148,217,0.04) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  #fonctionnalites::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(220,254,17,0.03) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .fonct-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+  .fonct-header { text-align: center; margin-bottom: 80px; }
+  .fonct-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 3vw, 2.6rem);
+    font-weight: 800; letter-spacing: -1.2px; color: var(--gray-800);
+    margin-bottom: 16px; line-height: 1.1;
+  }
+  .fonct-sub {
+    color: var(--gray-600); max-width: 480px; margin: 0 auto;
+    font-size: .97rem; line-height: 1.7; font-weight: 500;
+  }
+
+  /* ── Before / After ── */
+  .ba-wrap { margin-bottom: 96px; }
+  .ba-label-row {
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    gap: 0; margin-bottom: 12px; align-items: center;
+  }
+  .ba-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: .7rem; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 4px 12px; border-radius: 100px;
+  }
+  .ba-tag--before { background: rgba(100,116,139,0.07); color: #64748b; border: 1px solid rgba(100,116,139,0.14); }
+  .ba-tag--after { background: rgba(0,148,217,0.08); color: var(--blue-main); border: 1px solid rgba(0,148,217,0.18); box-shadow: 0 0 0 3px rgba(0,148,217,0.06); }
+  .ba-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; align-items: stretch; }
+  .ba-card {
+    border-radius: 20px; border: 1px solid #e2e8f0; overflow: hidden; background: #fff;
+    transition: transform 0.5s cubic-bezier(.16,1,.3,1), box-shadow 0.5s ease, filter 0.5s ease, opacity 0.5s ease;
+    cursor: default;
+  }
+  .ba-card--before { opacity: 0.88; filter: saturate(0.65) brightness(0.97); box-shadow: 0 2px 12px rgba(0,0,0,0.06); transform: scale(0.983); }
+  .ba-card--before:hover { opacity: 1; filter: saturate(0.85) brightness(1); transform: scale(1.01); box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
+  .ba-card--after { box-shadow: 0 12px 48px rgba(0,148,217,0.18), 0 0 0 2px rgba(0,148,217,0.14); transform: scale(1.025); }
+  .ba-card--after:hover { transform: scale(1.05) translateY(-4px); box-shadow: 0 28px 72px rgba(0,148,217,0.28), 0 0 0 2px rgba(0,148,217,0.22), 0 0 40px rgba(0,148,217,0.08); }
+  .ba-img-wrap { width: 100%; overflow: hidden; border-radius: 0; aspect-ratio: 4/3; background: var(--gray-50); line-height: 0; }
+  .ba-img-wrap img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform 0.6s cubic-bezier(.16,1,.3,1); }
+  .ba-card:hover .ba-img-wrap img { transform: scale(1.03); }
+  .ba-body { padding: 18px 22px 22px; }
+  .ba-heading { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--gray-800); margin-bottom: 5px; }
+  .ba-desc { font-size: .83rem; color: var(--gray-600); line-height: 1.6; font-weight: 500; }
+  .ba-divider { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0 22px; flex-shrink: 0; }
+  .ba-divider-line { width: 1px; height: 40px; background: linear-gradient(to bottom, transparent, rgba(0,148,217,0.3), transparent); }
+  .ba-divider-btn { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--blue-main), #0ab4f0); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; color: #fff; box-shadow: 0 6px 20px rgba(0,148,217,0.35); flex-shrink: 0; animation: arrowPulse 2.5s ease-in-out infinite; }
+  @keyframes arrowPulse { 0%,100%{transform:scale(1);box-shadow:0 6px 20px rgba(0,148,217,0.35)} 50%{transform:scale(1.08);box-shadow:0 10px 32px rgba(0,148,217,0.5)} }
+  .feat-section-label { text-align: center; margin-bottom: 32px; }
+  .feat-section-label p { font-size: .8rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gray-400); }
+  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .feat-card {
+    background: #fff; border: 1px solid #e8eef4; border-radius: 16px; padding: 28px 26px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.03);
+    transition: transform 0.3s cubic-bezier(.16,1,.3,1), box-shadow 0.3s ease, border-color 0.3s ease;
+    cursor: default; position: relative; overflow: hidden;
+  }
+  .feat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--blue-main), #0ab4f0); opacity: 0; transition: opacity 0.3s ease; border-radius: 16px 16px 0 0; }
+  .feat-card::after { content: ''; position: absolute; bottom: -40px; right: -40px; width: 100px; height: 100px; border-radius: 50%; background: radial-gradient(circle, rgba(0,148,217,0.06) 0%, transparent 70%); opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+  .feat-card:hover { transform: translateY(-8px); box-shadow: 0 20px 48px rgba(0,0,0,0.1), 0 4px 16px rgba(0,148,217,0.08); border-color: rgba(0,148,217,0.22); }
+  .feat-card:hover::before { opacity: 1; }
+  .feat-card:hover::after { opacity: 1; }
+  .feat-icon-wrap { width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, rgba(0,148,217,0.08) 0%, rgba(0,148,217,0.14) 100%); border: 1px solid rgba(0,148,217,0.12); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 20px; transition: transform 0.3s cubic-bezier(.16,1,.3,1), background 0.3s ease, box-shadow 0.3s ease; flex-shrink: 0; }
+  .feat-card:hover .feat-icon-wrap { transform: scale(1.12) rotate(-3deg); background: linear-gradient(135deg, rgba(0,148,217,0.14) 0%, rgba(0,148,217,0.22) 100%); box-shadow: 0 8px 20px rgba(0,148,217,0.18); }
+  .feat-name { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--gray-800); margin-bottom: 8px; letter-spacing: -.2px; }
+  .feat-text { font-size: .84rem; color: var(--gray-600); line-height: 1.72; font-weight: 500; }
+
+  /* ─── STATS SECTION — REDESIGNED ─── */
+  .stats-section {
+    background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-deep) 55%, var(--blue-sec) 100%);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stats-section::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,148,217,0.25) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .stats-section::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -60px;
+    width: 300px; height: 300px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(220,254,17,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* CHANGED: Centered layout with better typography hierarchy */
+  .stats-inner {
+    max-width: 1000px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    position: relative; z-index: 1;
+  }
+  .stat-item {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding: 52px 32px 44px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 24px;
+    margin: 0 10px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    cursor: default;
+  }
+  .stat-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 28px 56px rgba(0,0,0,0.22);
+    background: rgba(255,255,255,0.1);
+  }
+
+  /* CHANGED: bigger, more impactful stat numbers */
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 800;
+    color: var(--green-1);
+    letter-spacing: -2px;
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(220,254,17,0.3);
+  }
+  /* CHANGED: bigger label with better weight */
+  .stat-label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: .3px;
+    line-height: 1.3;
+    margin-top: 4px;
+  }
+  .stat-desc {
+    font-size: .82rem;
+    color: rgba(255,255,255,0.45);
+    font-weight: 500;
+    line-height: 1.55;
+    max-width: 160px;
+  }
+
+  /* ─── FINAL CTA — PREMIUM CARD ─── */
+  .final-cta {
+    background: linear-gradient(160deg, #071e2e 0%, var(--blue-dark) 30%, var(--blue-deep) 65%, #0b6aaa 100%);
+    padding: 120px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  /* CHANGED: stronger glow */
+  .final-cta::before {
+    content: '';
+    position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+    width: 900px; height: 900px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,148,217,0.28) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .final-cta::after {
+    content: '';
+    position: absolute; bottom: -80px; right: -60px;
+    width: 320px; height: 320px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(220,254,17,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* CHANGED: inner content wrapped in a glass card */
+  .final-cta-inner {
+    position: relative; z-index: 1;
+    max-width: 680px; margin: 0 auto;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 32px;
+    padding: 72px 64px 60px;
+    backdrop-filter: blur(12px);
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.06) inset,
+      0 40px 80px rgba(0,0,0,0.3),
+      0 0 80px rgba(0,148,217,0.12);
+  }
+
+  .final-cta-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(220,254,17,0.12);
+    border: 1px solid rgba(220,254,17,0.25);
+    color: var(--green-1);
+    font-size: .78rem; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 16px; border-radius: 100px;
+    margin-bottom: 28px;
+  }
+  .final-cta h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800; color: #fff; line-height: 1.12;
+    letter-spacing: -1.2px; margin-bottom: 18px;
+  }
+  .final-cta h2 em { font-style: normal; color: var(--green-1); }
+  .final-cta p {
+    font-size: 1.05rem; color: rgba(255,255,255,0.6);
+    margin-bottom: 44px; line-height: 1.65; font-weight: 500;
+  }
+  .final-cta-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+  /* CHANGED: CTA button more prominent with animated glow */
+  .btn-cta-primary {
+    background: var(--green-1);
+    color: var(--blue-dark); font-family: var(--font-display);
+    font-weight: 800; font-size: 1.08rem;
+    padding: 18px 40px; border-radius: var(--radius-sm);
+    border: none; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    box-shadow: 0 20px 50px rgba(220,254,17,0.35), 0 0 0 0 rgba(220,254,17,0.4);
+    transition: all 0.3s ease;
+    letter-spacing: -.2px;
+    animation: ctaGlow 3s ease-in-out infinite;
+  }
+  @keyframes ctaGlow {
+    0%,100% { box-shadow: 0 20px 50px rgba(220,254,17,0.35), 0 0 0 0 rgba(220,254,17,0.2); }
+    50% { box-shadow: 0 24px 60px rgba(220,254,17,0.5), 0 0 30px rgba(220,254,17,0.15); }
+  }
+  .btn-cta-primary:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 32px 72px rgba(220,254,17,0.55);
+    background: var(--green-2);
+    animation: none;
+  }
+  .btn-cta-secondary {
+    background: rgba(255,255,255,0.1);
+    color: #fff; font-family: var(--font-display);
+    font-weight: 700; font-size: 1.05rem;
+    padding: 18px 38px; border-radius: var(--radius-sm);
+    border: 1px solid rgba(255,255,255,0.22);
+    cursor: pointer; text-decoration: none;
+    backdrop-filter: blur(10px);
+    transition: background .2s, transform .15s;
+  }
+  .btn-cta-secondary:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
+
+  /* CHANGED: trust items more visible */
+  .final-cta-trust {
+    display: flex; align-items: center; justify-content: center; gap: 28px;
+    margin-top: 36px; flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.55); font-size: .84rem; font-weight: 500;
+  }
+  .trust-item-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-1); opacity: .8; }
+
+  /* ─── MINIMAL FOOTER ─── */
+  footer { background: var(--gray-800); padding: 32px 60px; }
+  .footer-minimal { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+  .footer-minimal .nav-logo { color: #fff; }
+  .footer-minimal p { font-size: .82rem; color: rgba(255,255,255,0.3); }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .fade-in { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero, .how, .final-cta, .social-proof, #fonctionnalites { padding-left: 20px; padding-right: 20px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .steps, .testi-grid { grid-template-columns: 1fr; }
+    .steps::before { display: none; }
+    footer { padding: 24px 20px; }
+    .footer-minimal { flex-direction: column; text-align: center; }
+    .final-cta { padding: 60px 20px; }
+    .final-cta-inner { padding: 40px 24px; border-radius: 20px; }
+    .final-cta-btns { flex-direction: column; align-items: center; }
+    .btn-cta-primary, .btn-cta-secondary { width: 100%; justify-content: center; }
+    .ba-grid { grid-template-columns: 1fr; }
+    .ba-label-row { grid-template-columns: 1fr; gap: 8px; }
+    .ba-divider { display: none; }
+    .ba-card--before { transform: scale(1); opacity: 1; filter: none; }
+    .ba-card--after { transform: scale(1); }
+    .feat-grid { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: 1fr; gap: 12px; }
+    .stats-section { padding: 60px 20px; }
+    .stat-item { margin: 0; padding: 36px 24px; }
+    .btn-primary, .btn-secondary { padding: 16px 28px; font-size: 1rem; width: 100%; justify-content: center; }
+    .hero-btns { flex-direction: column; }
+  }
+  @media (max-width: 1024px) and (min-width: 769px) {
+    .testi-grid { grid-template-columns: 1fr 1fr; }
+    .testi-grid .testi-card:last-child { grid-column: 1 / -1; max-width: 520px; margin: 0 auto; width: 100%; }
+    .feat-grid { grid-template-columns: repeat(2, 1fr); }
+    .ba-grid { grid-template-columns: 1fr auto 1fr; }
+    .ba-label-row { grid-template-columns: 1fr auto 1fr; }
+    .stats-inner { grid-template-columns: repeat(3, 1fr); }
+    .stat-item { margin: 0 4px; }
+  }
+
+.logo-track img {
+  height: 42px;
+  width: auto;
+
+  opacity: 0.7;
+  filter: grayscale(60%);
+  transition: 0.3s;
+}
+
+.logo-track img:hover {
+  opacity: 1;
+  filter: grayscale(0%);
+  transform: scale(1.1);
+}
+
+.logo-marquee {
+  position: relative;
+  overflow: hidden;
+}
+
+/* fade من اليسار */
+.logo-marquee::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  background: linear-gradient(to right, white, transparent);
+  z-index: 2;
+}
+
+/* fade من اليمين */
+.logo-marquee::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 120px;
+  background: linear-gradient(to left, white, transparent);
+  z-index: 2;
+}
+
+.logo-track {
+  animation: scrollLogos 25s linear infinite;
+}
+
+/* وقف الحركة عند hover */
+.logo-marquee:hover .logo-track {
+  animation-play-state: paused;
+}
+
+
+.nav-logo img {
+  height: 38px;
+  filter: brightness(1.2) contrast(1.1);
+  transition: transform 0.2s ease;
+}
+
+.nav-logo:hover img {
+  transform: scale(1.05);
+}
+
+
+/* VIDEO BACKGROUND */
+hero {
+  position: relative;
+  overflow: hidden;
+}
+
+/* الفيديو */
+.hero-video {
+  position: absolute;
+  top: 0;
+  right: 0;
+
+  width: 45%;        /* ✅ كان 60% → ولات متوازنة */
+  height: 100%;
+
+  object-fit: cover;
+
+  opacity: 0.75;     /* وضوح أفضل */
+  filter: blur(0.5px);
+
+  z-index: 0;
+  pointer-events: none;
+
+  /* 🔥 دمج احترافي (fade) */
+  mask-image: linear-gradient(to left, black 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, black 70%, transparent 100%);
+}
+
+/* overlay باش النص يبقى واضح */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(11,63,89,0.96) 0%,   /* أقوى شوية للنص */
+    rgba(11,63,89,0.85) 35%,
+    rgba(11,63,89,0.45) 65%,
+    rgba(11,63,89,0.15) 100%
+  );
+  z-index: 1;
+}
+
+/* المحتوى يبقى فوق الفيديو */
+.hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+<div class="nav-logo">
+  <div class="logo-box">
+    <img src="images/logo.png">
+  </div>
+</div>
+  <ul class="nav-links">
+    <li><a href="#how">Comment ça marche</a></li>
+    <li><a href="#fonctionnalites">Fonctionnalités</a></li>
+    <li><a href="#testimonials">Témoignages</a></li>
+  </ul>
+  <a href="https://coincarriere.com/register?type=company" target="_blank" class="nav-cta">S'inscrire</a>
+</nav>
+
+<!-- ─── 1. HERO ─── -->
+<section class="hero">
+<!-- VIDEO BACKGROUND -->
+<video class="hero-video" autoplay muted loop playsinline>
+  <source src="video/hero.mp4" type="video/mp4">
+</video>
+
+<!-- OVERLAY -->
+<div class="hero-overlay"></div>
+
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <!-- CHANGED: badge moved higher -->
+      <div class="hero-badge">Recrutement immobilier au Maroc</div>
+      <!-- CHANGED: "plus vite" forced to new line with <br> + different style -->
+      <h1>
+        Agences immobilières&nbsp;:<br>
+        recrutez les <span class="highlight-green">bons profils</span>,<br>
+        <span class="highlight-underline">plus vite</span>
+      </h1>
+      <!-- CHANGED: more breathing room -->
+      <p class="hero-sub">
+        Recevez uniquement des candidats qualifiés,<br>
+        sans perdre de temps à trier des CV inutiles.
+      </p>
+      <div class="hero-btns">
+        <a href="https://coincarriere.com/register?type=company" target="_blank" class="btn-primary">Publier votre annonce maintenant →</a>
+        <a href="#how" class="btn-secondary">Voir comment ça marche</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 2. SOCIAL PROOF: Logos + Testimonials merged ─── -->
+<section class="social-proof" id="testimonials">
+
+  <!-- Trust logos -->
+  <div class="trust">
+    <!-- CHANGED: more visible trust label -->
+    <p class="trust-label">+458 entreprises recrutent sur CoinCarrière</p>
+    <div class="logo-marquee">
+      <div class="logo-track">
+
+  <img src="images/addoha.png">
+  <img src="images/alliances.png">
+  <img src="images/intelcia.png">
+  <img src="images/majorel.png">
+  <img src="images/manpower.png">
+  <img src="images/tectra.png">
+
+  <!-- مهم: نعاودهم باش تبقى animation -->
+  <img src="images/addoha.png">
+  <img src="images/alliances.png">
+  <img src="images/intelcia.png">
+  <img src="images/majorel.png">
+  <img src="images/manpower.png">
+  <img src="images/tectra.png">
+
+</div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="testimonials-inner">
+    <div class="section-header fade-in">
+      <!-- CHANGED: unified badge-pill style -->
+      <div class="badge-pill">Ils nous font confiance</div>
+      <h2 class="section-title">Ce que disent les agences immobilières</h2>
+      <p class="section-sub">Des recruteurs comme vous ont transformé leur manière de recruter.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★</div>
+        <span class="testi-tag">⚡ Gain de temps</span>
+        <!-- CHANGED: key phrases highlighted -->
+        <p class="testi-text">En <span class="key-phrase">48h, j'avais 6 candidats qualifiés</span> pour mon poste de négociateur. Avant, je passais 2 semaines à trier des CV inutiles.</p>
+        <div class="testi-author">
+          <div class="testi-avatar av-1">KA</div>
+          <div class="testi-info">
+            <div class="testi-name">Karim Alaoui</div>
+            <div class="testi-role">Directeur d'agence · Casablanca</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★★</div>
+        <span class="testi-tag">🎯 Qualité des candidats</span>
+        <p class="testi-text">Les profils reçus <span class="key-phrase">correspondaient exactement à ce qu'on cherchait</span>. Fini les entretiens perdus avec des candidats hors sujet.</p>
+        <div class="testi-author">
+          <div class="testi-avatar av-2">NB</div>
+          <div class="testi-info">
+            <div class="testi-name">Nadia Bensouda</div>
+            <div class="testi-role">Responsable RH · Agence Horizon Immo</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-in">
+        <div class="testi-stars">★★★★</div>
+        <span class="testi-tag">✨ Simplicité</span>
+        <p class="testi-text">La plateforme est incroyablement simple. <span class="key-phrase">J'ai publié en 5 minutes et reçu mes premiers candidats le lendemain matin.</span></p>
+        <div class="testi-author">
+          <div class="testi-avatar av-3">YE</div>
+          <div class="testi-info">
+            <div class="testi-name">Youssef El Fassi</div>
+            <div class="testi-role">Gérant · Cabinet Immo Prestige Rabat</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ─── 3. PROCESS: How it works ─── -->
+<section class="how" id="how">
+  <div class="section-header fade-in">
+    <!-- CHANGED: unified badge-pill style -->
+    <div class="badge-pill">Processus simplifié</div>
+    <h2 class="section-title">Quatre étapes.<br>Un recrutement efficace.</h2>
+    <p class="section-sub">Un processus simple pour publier, recevoir et recruter les meilleurs profils.</p>
+  </div>
+  <div class="steps">
+    <div class="step-card fade-in">
+      <div class="step-num">01</div>
+      <!-- CHANGED: action words highlighted -->
+      <div class="step-title"><span class="action-word">Publiez</span> votre annonce</div>
+      <p class="step-desc">Créez votre offre en quelques minutes et ciblez les bons profils.</p>
+    </div>
+    <div class="step-card fade-in">
+      <div class="step-num">02</div>
+      <div class="step-title"><span class="action-word">Recevez</span> des candidats qualifiés</div>
+      <p class="step-desc">Accédez uniquement à des profils pertinents grâce au matching intelligent.</p>
+    </div>
+    <div class="step-card fade-in">
+      <div class="step-num">03</div>
+      <div class="step-title"><span class="action-word">Analysez</span> rapidement</div>
+      <p class="step-desc">Visualisez les meilleurs profils sans perdre de temps à trier des CV.</p>
+    </div>
+    <div class="step-card fade-in">
+      <div class="step-num">04</div>
+      <div class="step-title"><span class="action-word">Recrutez</span> efficacement</div>
+      <p class="step-desc">Contactez et recrutez les meilleurs candidats en toute simplicité.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 4. FONCTIONNALITÉS ─── -->
+<section id="fonctionnalites">
+  <div class="fonct-inner">
+    <div class="fonct-header fade-in">
+      <!-- CHANGED: unified badge-pill style (replaces fonct-eyebrow) -->
+      <span class="badge-pill">Fonctionnalités</span>
+      <h2 class="fonct-title">Tout ce qu'il faut pour recruter efficacement</h2>
+      <p class="fonct-sub">Moins de tri, plus de résultats. Une plateforme conçue pour aller droit à l'essentiel.</p>
+    </div>
+
+    <!-- BEFORE / AFTER -->
+    <div class="ba-wrap fade-in">
+      <div class="ba-label-row" style="margin-bottom: 14px;">
+        <div><span class="ba-tag ba-tag--before">⚠ Avant</span></div>
+        <div></div>
+        <div style="text-align:right;"><span class="ba-tag ba-tag--after">✦ Avec CoinCarrière</span></div>
+      </div>
+      <div class="ba-grid">
+        <div class="ba-card ba-card--before">
+          <div class="ba-img-wrap">
+            <img src="images/before.jpg" alt="Avant CoinCarriere" />
+          </div>
+          <div class="ba-body">
+            <div class="ba-heading">Le chaos du recrutement traditionnel</div>
+            <p class="ba-desc">Des dizaines de CV, aucun système clair, des heures perdues à trier.</p>
+          </div>
+        </div>
+        <div class="ba-divider">
+          <div class="ba-divider-line"></div>
+          <div class="ba-divider-btn">→</div>
+          <div class="ba-divider-line"></div>
+        </div>
+        <div class="ba-card ba-card--after">
+          <div class="ba-img-wrap">
+            <img src="images/after.jpg" alt="Avec CoinCarriere" />
+          </div>
+          <div class="ba-body">
+            <div class="ba-heading">Un recrutement structuré et intelligent</div>
+            <p class="ba-desc">Vous voyez directement les meilleurs profils. Rapide, clair, efficace.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURES GRID -->
+    <div class="feat-section-label fade-in">
+      <p>Ce qui rend la plateforme unique</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card fade-in">
+        <div class="feat-icon-wrap">📋</div>
+        <div class="feat-name">Pipeline visuel</div>
+        <p class="feat-text">Suivez chaque candidat dans un pipeline clair et intuitif. Aucun profil ne tombe entre les mailles.</p>
+      </div>
+      <div class="feat-card fade-in">
+        <div class="feat-icon-wrap">👥</div>
+        <div class="feat-name">Travail en équipe</div>
+        <p class="feat-text">Collaborez avec vos collègues, partagez des notes et prenez des décisions ensemble.</p>
+      </div>
+      <div class="feat-card fade-in">
+        <div class="feat-icon-wrap">🗓️</div>
+        <div class="feat-name">Entretiens intégrés</div>
+        <p class="feat-text">Planifiez vos entretiens et centralisez tous les feedbacks en un seul endroit.</p>
+      </div>
+      <div class="feat-card fade-in">
+        <div class="feat-icon-wrap">🌐</div>
+        <div class="feat-name">Page carrière</div>
+        <p class="feat-text">Une page professionnelle automatiquement générée pour vos offres d'emploi.</p>
+      </div>
+      <div class="feat-card fade-in">
+        <div class="feat-icon-wrap">📊</div>
+        <div class="feat-name">Analytics</div>
+        <p class="feat-text">Suivez vos performances et optimisez votre recrutement en continu grâce aux données.</p>
+      </div>
+      <div class="feat-card fade-in">
+        <div class="feat-icon-wrap">🤝</div>
+        <div class="feat-name">Accompagnement dédié</div>
+        <p class="feat-text">Une équipe disponible pour vous accompagner à chaque étape de votre recrutement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 5. STATS ─── -->
+<section class="stats-section">
+  <div class="stats-inner">
+   <div class="stat-item fade-in">
+  <div class="stat-value">+458</div>
+  <div class="stat-label">Entreprises actives sur la plateforme</div>
+</div>
+<div class="stat-item fade-in">
+  <div class="stat-value">+4,944</div>
+  <div class="stat-label">Offres publiées</div>
+</div>
+<div class="stat-item fade-in">
+  <div class="stat-value">100%</div>
+  <div class="stat-label">Gratuit pour commencer</div>
+</div>
+  </div>
+</section>
+
+<!-- ─── 6. FINAL CTA — PREMIUM CARD ─── -->
+<section class="final-cta">
+  <!-- CHANGED: wrapped inner in glass card for premium feel -->
+  <div class="final-cta-inner">
+    <div class="final-cta-eyebrow">🚀 Commencez dès aujourd'hui</div>
+    <h2>Recrutez les bons profils,<br><em>sans perdre de temps</em></h2>
+    <p>Rejoignez les agences immobilières qui recrutent plus vite et mieux.<br>Votre prochain collaborateur est déjà sur CoinCarriere.</p>
+    <div class="final-cta-btns">
+      <!-- CHANGED: animated CTA button -->
+      <a href="https://coincarriere.com/register?type=company" target="_blank" class="btn-cta-primary">Publier votre annonce maintenant →</a>
+    </div>
+    <div class="final-cta-trust">
+      <div class="trust-item"><div class="trust-item-dot"></div>Gratuit pour commencer</div>
+      <div class="trust-item"><div class="trust-item-dot"></div>+458 entreprises actives</div>
+      <div class="trust-item"><div class="trust-item-dot"></div>Sans engagement</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MINIMAL FOOTER ─── -->
+<footer>
+  <div class="footer-minimal">
+    <span class="nav-logo">
+  <img src="images/logo.png" alt="CoinCarriere">
+</span>
+    <p>© 2026 CoinCarriere. Tous droits réservés.</p>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) el.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.steps, .testi-grid').forEach(grid => {
+    Array.from(grid.children).forEach((child, i) => {
+      child.style.transitionDelay = `${i * 0.1}s`;
+    });
+  });
+
+  document.querySelectorAll('.feat-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 0.07}s`;
+  });
+
+  document.querySelectorAll('.stat-item').forEach((item, i) => {
+    item.style.transitionDelay = `${i * 0.12}s`;
+  });
+</script>
+</body>
+</html>
